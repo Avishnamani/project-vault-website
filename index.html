@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProjectVault - Unlock Your Next Big Project</title>
+    <style>
+        :root {
+            --bg-color: #03001e;
+            --primary-cyan: #00f2fe;
+            --primary-purple: #4facfe;
+            --accent-gold: #f6d365;
+            --text-light: #ffffff;
+            --text-gray: #a0aec0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-light);
+            overflow-x: hidden;
+        }
+
+        /* Hero Container */
+        .hero-container {
+            display: flex;
+            min-height: 100vh;
+            width: 100%;
+            position: relative;
+            background: radial-gradient(circle at top right, rgba(79, 172, 254, 0.15), transparent),
+                        radial-gradient(circle at bottom left, rgba(0, 242, 254, 0.1), transparent);
+        }
+
+        /* Left Content Area */
+        .hero-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 5% 8%;
+            z-index: 2;
+        }
+
+        .brand-title {
+            font-size: 3.5rem;
+            font-weight: 900;
+            letter-spacing: 4px;
+            background: linear-gradient(135deg, var(--text-light) 30%, var(--primary-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+        }
+
+        .tagline {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--accent-gold);
+            margin-bottom: 1.5rem;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: var(--text-gray);
+            max-width: 550px;
+            margin-bottom: 2.5rem;
+        }
+
+        /* Interactive Audio Player & CTA Container */
+        .action-zone {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(0, 242, 254, 0.2);
+            padding: 2rem;
+            border-radius: 16px;
+            backdrop-filter: blur(10px);
+            max-width: 500px;
+        }
+
+        .audio-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .audio-pulse {
+            width: 12px;
+            height: 12px;
+            background-color: var(--primary-cyan);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--primary-cyan);
+            animation: pulse 1.5s infinite;
+        }
+
+        /* Styling the native audio player to fit the dark theme */
+        audio {
+            width: 100%;
+            border-radius: 8px;
+            outline: none;
+            background: #080526;
+        }
+
+        .cta-btn {
+            background: linear-gradient(135deg, var(--primary-purple), var(--primary-cyan));
+            color: var(--bg-color);
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 15px rgba(0, 242, 254, 0.4);
+            margin-top: 0.5rem;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 242, 254, 0.6);
+        }
+
+        /* Right Poster Area */
+        .hero-visual {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            position: relative;
+        }
+
+        .poster-wrapper {
+            position: relative;
+            max-width: 480px;
+            width: 100%;
+            aspect-ratio: 4/5;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5),
+                        0 0 30px rgba(79, 172, 254, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .poster-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.9); opacity: 0.6; }
+            50% { transform: scale(1.2); opacity: 1; }
+            100% { transform: scale(0.9); opacity: 0.6; }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 968px) {
+            .hero-container {
+                flex-direction: column-reverse;
+                text-align: center;
+            }
+            .hero-content {
+                padding: 3rem 1.5rem;
+                align-items: center;
+            }
+            .subtitle {
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .action-zone {
+                width: 100%;
+            }
+            .hero-visual {
+                padding: 3rem 1.5rem 0 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <section class="hero-container">
+        <!-- Content Side -->
+        <div class="hero-content">
+            <h1 class="brand-title">ProjectVault</h1>
+            <p class="tagline">"Unlock Your Next Big Project"</p>
+            <p class="subtitle">
+                Discover innovative project ideas, structured learning roadmaps, AI-powered team recommendations, and elite portfolio-building opportunities designed for ambitious tech students.
+            </p>
+            
+            <div class="action-zone">
+                <div class="audio-info">
+                    <div class="audio-pulse"></div>
+                    <p style="font-size: 0.9rem; color: var(--text-gray);">
+                        Listen: <strong>Blueprint for Ascent</strong> (Original Soundtrack)
+                    </p>
+                </div>
+                
+                <!-- HTML5 Audio Component Added Here -->
+                <audio controls>
+                    <source src="soundtrack.mp3" type="audio/mpeg">
+                    Your browser does not support the audio element.
+                </audio>
+
+                <button class="cta-btn">Explore the Vault</button>
+            </div>
+        </div>
+
+        <!-- Visual Poster Side -->
+        <div class="hero-visual">
+            <div class="poster-wrapper">
+                <!-- Integrated Poster Asset -->
+                <img class="poster-img" src="watermarked_img_4346947164998787896.png" alt="ProjectVault Futuristic Student Poster">
+            </div>
+        </div>
+    </section>
+
+</body>
+</html>
+
+```
